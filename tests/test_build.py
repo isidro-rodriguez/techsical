@@ -32,6 +32,8 @@ def demo(tmp_path_factory: pytest.TempPathFactory) -> Path:
     shutil.copytree(ROOT / "docs_templates", project / "docs_templates")
     shutil.copytree(ROOT / "examples", project / "examples")
     shutil.copy(ROOT / "zensical.toml", project / "zensical.toml")
+    # La fecha de actualización exige un repositorio; sin commits usa la del build.
+    subprocess.run(["git", "init", "-q"], cwd=project, check=True)
     _build(project)
     return project / "site"
 
