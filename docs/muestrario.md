@@ -125,6 +125,15 @@ Imagen grande: se reduce al ancho máximo de las figuras.
 Figura con pie: el pie va en sans, más pequeño.
 ///
 
+Figura numerada: el enlace a la [](#fig-prueba) toma solo el texto y el número.
+
+![Imagen pequeña de prueba](assets/images/pequena.png)
+
+/// figure-caption
+    attrs: {id: fig-prueba}
+Lorem ipsum dolor sit amet.
+///
+
 Fórmulas y diagramas: en su [propia página](formulas.md).
 
 ## Caracteres técnicos

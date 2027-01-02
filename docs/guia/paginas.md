@@ -32,6 +32,48 @@ Las imágenes solas en su párrafo, o dentro de `<figure>`, se centran y nunca s
 amplían; su ancho máximo es `figure_max`. Las tablas ocupan todo el ancho del
 artículo y se desplazan en horizontal en pantallas estrechas.
 
+### Pies numerados
+
+`pymdownx.blocks.caption` numera figuras y tablas. Con `link_text`, un enlace
+vacío a una de ellas escribe su número, que cambia solo al añadir o mover
+figuras. Los textos salen en inglés si no se traducen en `zensical.toml`:
+
+```toml
+pymdownx.blocks.caption.link_text = true
+pymdownx.blocks.caption.types = [
+    "caption",
+    { name = "figure-caption", prefix = "Figura {}.", link = "figura {}" },
+    { name = "table-caption", prefix = "Tabla {}.", link = "tabla {}" },
+]
+```
+
+```markdown
+Como se ve en la [](#fig-lorem), lorem ipsum.
+
+![Lorem ipsum](lorem.png)
+
+/// figure-caption
+    attrs: {id: fig-lorem}
+Lorem ipsum dolor sit amet.
+///
+```
+
+Requiere `pymdown-extensions` 14.1 o posterior, y el enlace tiene que estar en
+la misma página que la figura.
+
+## Fecha de actualización
+
+Zensical escribe al final de cada artículo la fecha de su último commit:
+
+```toml
+[project.plugins.git-revision-date-localized]
+locale = "es"
+```
+
+Necesita el historial completo: en GitHub Actions, `fetch-depth: 0` en
+`actions/checkout`. Las páginas que no tienen commits, como las generadas de la
+API, se quitan con `exclude`. La portada (`home.html`) no la muestra.
+
 ## Transiciones entre páginas
 
 Al cambiar de página, el contenido se funde con una transición corta y la

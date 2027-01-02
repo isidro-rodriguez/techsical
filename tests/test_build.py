@@ -253,3 +253,9 @@ def test_portada_sin_imagenes_deja_la_introduccion_debajo(tmp_path: Path) -> Non
     html = _html(_site(tmp_path, "", {"docs/index.md": sin_imagenes}), "")
     assert "tx-hero__intro" not in html
     assert html.index("Introducción") > html.index("</header>", html.index("tx-hero"))
+
+
+def test_enlace_a_figura_numerada_en_espanol(demo: Path) -> None:
+    html = _html(demo, "muestrario")
+    assert '<a href="#fig-prueba">figura 1</a>' in html
+    assert '<span class="caption-prefix">Figura 1.</span>' in html

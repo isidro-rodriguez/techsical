@@ -87,7 +87,13 @@ toc.permalink = true
 toc.slugify = { object = "pymdownx.slugs.slugify", kwds = { case = "lower" } }
 pymdownx.arithmatex.generic = true
 pymdownx.betterem = {}
-pymdownx.blocks.caption = {}
+# Figuras y tablas numeradas; `[](#id)` escribe «figura 1» y se renumera solo.
+pymdownx.blocks.caption.link_text = true
+pymdownx.blocks.caption.types = [
+    "caption",
+    { name = "figure-caption", prefix = "Figura {}.", link = "figura {}" },
+    { name = "table-caption", prefix = "Tabla {}.", link = "tabla {}" },
+]
 pymdownx.caret = {}
 pymdownx.details = {}
 pymdownx.highlight.anchor_linenums = true
