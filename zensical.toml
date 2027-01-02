@@ -30,6 +30,13 @@ nav = [
     { "Fórmulas y diagramas" = "formulas.md" },
 ]
 
+# Fecha del último commit de cada página, al final del artículo. Necesita el
+# historial completo de git (`fetch-depth: 0` en docs.yml).
+[project.plugins.git-revision-date-localized]
+locale = "es"
+timezone = "Atlantic/Canary"
+exclude = ["api/**"] # la API se genera al construir: no tiene historial
+
 # Referencia de la API del paquete de ejemplo examples/obra (no es parte del
 # tema): sirve para ver el estilo de las páginas de mkdocstrings.
 [project.plugins.api-autonav]
@@ -80,7 +87,13 @@ toc.permalink = true
 toc.slugify = { object = "pymdownx.slugs.slugify", kwds = { case = "lower" } }
 pymdownx.arithmatex.generic = true
 pymdownx.betterem = {}
-pymdownx.blocks.caption = {}
+# Figuras y tablas numeradas; `[](#id)` escribe «figura 1» y se renumera solo.
+pymdownx.blocks.caption.link_text = true
+pymdownx.blocks.caption.types = [
+    "caption",
+    { name = "figure-caption", prefix = "Figura {}.", link = "figura {}" },
+    { name = "table-caption", prefix = "Tabla {}.", link = "tabla {}" },
+]
 pymdownx.caret = {}
 pymdownx.details = {}
 pymdownx.highlight.anchor_linenums = true
